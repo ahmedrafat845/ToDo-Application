@@ -1,10 +1,16 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-export const fetchTodos = createAsyncThunk("todo/fetchTodos", async () => {
+export const fetchTodos = createAsyncThunk(
+  "todo/fetchTodos",
+   async () => {
   const res = await axios.get("http://localhost:3000/api/todos");
   return res.data;
 });
+
+
+
+
 export const createTodo = createAsyncThunk(
   "todo/createTodo",
   async (newTodo) => {
@@ -67,7 +73,6 @@ const todoSlice = createSlice({
       })
       .addCase(updateTodo.fulfilled, (state, action) => {
         state.loading = false;
-        // نحدث الـ todo في الـ state
         const index = state.data.findIndex(
           (todo) => todo.id === action.payload.id
         );

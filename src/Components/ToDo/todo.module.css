@@ -1,0 +1,72 @@
+
+
+.allTable {
+  box-shadow: var(--main-shadow);
+}
+
+.loadingIcon {
+  color: var(--accent-color);
+}
+
+.table :global(.p-datatable-tbody > tr > td) {
+  padding: var(--td-padding);
+  line-height: 1.2;
+  font-size: var(--font-md);
+  overflow: hidden;
+}
+
+.table :global(.p-datatable-tbody > tr) {
+  transition: all var(--transition-fast);
+  border-left: 5px solid transparent;
+}
+
+.table :global(.p-datatable-tbody > tr):hover {
+  background-color: var(--secondary-color);
+  color: var(--white-color);
+  border-left: 5px solid var(--gold-color);
+}
+
+.table :global(.p-datatable-thead > tr > th) {
+  padding: var(--th-padding);
+  font-size: var(--font-lg);
+  color: var(--secondary-color);
+}
+
+.editBtn,
+.deleteBtn {
+  border-radius: var(--radius-md);
+  box-shadow: var(--main-shadow);
+  transition: transform var(--transition-slow);
+  margin: 2px 0;
+  border: 2px solid transparent;
+}
+
+.editBtn:hover,
+.deleteBtn:hover {
+  transform: rotate(180deg);
+  border: 2px solid var(--gold-color);
+}
+
+.editBtn {
+  background-color: #5F8D7E;
+
+}
+
+.deleteBtn {
+  background-color: var(--danger-color);
+}
+
+.formTitle {
+  color: var(--secondary-color) !important;
+}
+
+.closeBtn {
+  background-color: var(--gray-color) !important;
+  border: 2px solid transparent !important;
+}
+
+.saveBtn {
+  background-color: #5F8D7E !important;
+  border: 2px solid transparent !important;
+}
+

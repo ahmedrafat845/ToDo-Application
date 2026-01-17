@@ -1,0 +1,35 @@
+
+:root {
+  /* Colors */
+  --primary-color1: #5F8D7E;
+  --secondary-color: #437269;
+  --accent-color: #2a9d8f;
+  --danger-color: #c94a4a;
+  --gold-color: gold;
+  --gray-color: #828282;
+  --white-color: #ffffff;
+  --body-color:#F7F9F8;
+
+
+  /* Shadows */
+  --main-shadow: 4px 4px 3px 1px rgba(0, 0, 0, 0.26);
+
+  /* Font Sizes */
+  --font-md: 16px;
+  --font-lg: 20px;
+
+  /* Spacing */
+  --td-padding: 4px 12px;
+  --th-padding: 16px 12px;
+
+  /* Radius */
+  --radius-md: 15px;
+
+  /* Transition */
+  --transition-fast: 0.3s;
+  --transition-slow: 0.5s;
+}
+
+body{
+    background-color: var(--body-color) !important;
+}

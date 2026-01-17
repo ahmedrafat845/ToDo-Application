@@ -1,51 +1,28 @@
 import ToDoTable from "../Components/ToDo/ToDoTable";
 import FormToDo from "../Components/ToDo/FormToDo";
-import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { deleteTodo } from "../store/todoSlice";
+import style from "../assets/ToDoPage.module.css";
+import { openAddForm } from "../store/formSlice";
 
 export default function ToDoPage() {
-  const [showForm, setShowForm] = useState(false);
-  const [editingTodo, setEditingTodo] = useState(null);
   const dispatch = useDispatch();
 
-  const handleCloseForm = () => {
-    setShowForm(false);
-    setEditingTodo(null);
-  };
-
-  const handleOpenCreate = () => {
-    setEditingTodo(null);
-    setShowForm(true);
-  };
-
-  const handleOpenEdit = (todo) => {
-    setEditingTodo(todo);
-    setShowForm(true);
-  };
-
-  const handleDelete = (id) => {
-  
-      dispatch(deleteTodo(id));
-  };
-
   return (
-    <div className="container">
-     <div className="row">
-      <div className="col-md-12">
-         <button className="btn btn-success my-3" onClick={handleOpenCreate}>
-        Create Todo
-      </button>
+    <div className="container mt-5 mb-5">
+      <div className="row ">
+        <div className="col-md-12 mt-3">
+          <button
+            className={`${style.createBtn} btn  my-3`}
+            onClick={() => dispatch(openAddForm())}
+          >
+            Create Todo <i className="ms-2 pi pi-plus"></i>
+          </button>
 
-      <ToDoTable onEdit={handleOpenEdit} onDelete={handleDelete} />
+          <ToDoTable />
 
-      <FormToDo
-        show={showForm}
-        onClose={handleCloseForm}
-        editingTodo={editingTodo} 
-      />
+          <FormToDo />
+        </div>
       </div>
-     </div>
     </div>
   );
 }
